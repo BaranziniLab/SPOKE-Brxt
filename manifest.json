@@ -2,7 +2,7 @@
   "name": "spokeagent",
   "display_name": "SPOKEAgent",
   "description": "Structure-aware access to the SPOKE biomedical knowledge graph (Neo4j). Compact live schema, entity/identifier resolution, node profiling, shortest-path finding, and guarded read-only Cypher over diseases, genes, proteins, compounds, pathways and more. Access requires a passcode from UCSF.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "entry_point": "spokeagent",
   "repository": "https://github.com/BaranziniLab/SPOKEAgent",
   "tools_count": 8,
@@ -60,5 +60,10 @@
       "name": "spokeagent-query-jobs",
       "description": "Plan and monitor read-only background database exports without MCP timeouts."
     }
-  ]
+  ],
+  "credits": {
+    "origin": "in-house",
+    "line": "Made by the Baranzini Lab (Wanjun Gu, UCSF).",
+    "curated_by": "Curated and organized by Wanjun Gu, Baranzini Lab, UCSF."
+  }
 }

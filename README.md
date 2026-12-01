@@ -1,6 +1,6 @@
 # SPOKEAgent
 
-Current version: **0.5.0**. Small queries stay on MCP; long queries and full
+Current version: **0.5.1**. Small queries stay on MCP; long queries and full
 exports run as monitored local jobs without tying up an MCP request.
 
 ## Install in BioRouter
@@ -159,6 +159,41 @@ A conservative query guard rejects writes and procedure calls in user-supplied
 Cypher. Use a database principal with read-only permissions: the guard supplements
 server authorization. Entity labels are validated before interpolation, and
 resolver steps share a total timeout budget rather than accumulating long waits.
+
+## Provenance and credits
+
+Made by the Baranzini Lab (Wanjun Gu, UCSF).
+
+Original work of the Baranzini Lab.
+
+### Sources
+
+| Source | Version or commit | Licence | Credit and people | Use and what |
+| --- | --- | --- | --- | --- |
+| [keyring](https://github.com/jaraco/keyring) | version 25.7.0 | MIT | Kang Zhang and Jason R. Coombs | installed as a dependency: Python dependency: the operating system keyring the standalone command line keeps its credential profile in |
+| [FastMCP](https://github.com/PrefectHQ/fastmcp) | version 4.0.10 | Apache-2.0 | Prefect | installed as a dependency: Python dependency: the MCP server framework the extension runs on |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | version 2.2.0 | MIT | Anthropic, PBC | installed as a dependency: Python dependency: the MCP types the tools return |
+| [Neo4j Python Driver](https://github.com/neo4j/neo4j-python-driver) | version 6.3.1 | Apache-2.0 AND Python-2.0 | Neo4j Sweden AB | installed as a dependency: Python dependency: the Neo4j driver the Cypher queries run through |
+| [Pydantic](https://github.com/pydantic/pydantic) | version 2.13.5 | MIT | Pydantic Services Inc. and individual contributors | installed as a dependency: Python dependency: the schemas of the tools' arguments |
+| [filelock](https://github.com/tox-dev/py-filelock) | version 3.32.7 | MIT | Bernát Gábor and contributors | installed as a dependency: Python dependency: the file locks of the query jobs |
+| [sqlglot](https://github.com/tobymao/sqlglot) | version 28.10.1 | MIT | Toby Mao | installed as a dependency: Python dependency of the query-job code shared with the lab's SQL agents, which checks SQL with it; SPOKE's own queries are Cypher |
+
+### Data and services
+
+| Data or service | Kind | Provider | Terms | How it is used | Citation |
+| --- | --- | --- | --- | --- | --- |
+| [SPOKE knowledge graph (Neo4j, about 43 million nodes)](https://spoke.rbvi.ucsf.edu) | dataset | Baranzini Lab, UCSF | Access is subject to the provider's authorization. Integrated sources retain their own terms. | read at run time |  |
+| [Identifiers it resolves: DOID, Entrez, Ensembl, DrugBank, UMLS CUI, UBERON and GO](https://spoke.rbvi.ucsf.edu) | dataset | the source vocabularies and databases SPOKE integrates | each identifier system keeps its own terms; DrugBank and UMLS are licence-restricted (custom DrugBank terms of use and licensing; terms: https://trust.drugbank.com/drugbank-trust-center/drugbank-terms-of-service (as BioMCP 0.9.3's source inventory records it, reviewed 2026-09-27); custom UMLS Metathesaurus license and terminology-specific appendices; terms: https://www.nlm.nih.gov/databases/umls.html (as BioMCP 0.9.3's source inventory records it, reviewed 2026-09-27)) | read at run time |  |
+
+### Contributors
+
+- Wanjun Gu, Baranzini Lab, UCSF: author
+- Gianmarco Bellucci, Baranzini Lab, UCSF: author
+- Ilan Ladabaum, Baranzini Lab, UCSF: editor
+
+The copyright lines and licences of the components above are in `NOTICE`.
+
+Curated and organized by Wanjun Gu, Baranzini Lab, UCSF.
 
 ## License
 
