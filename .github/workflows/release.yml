@@ -26,4 +26,4 @@ jobs:
           cp extensions/spokeagent.brxt "extensions/spokeagent-$version.brxt"
           cd extensions
           shasum -a 256 *.brxt > SHA256SUMS
-          gh release create "$RELEASE_TAG" *.brxt SHA256SUMS --title "SPOKEAgent $RELEASE_TAG" --generate-notes
+          gh release create "$RELEASE_TAG" *.brxt SHA256SUMS --title "SPOKE Knowledge Graph $RELEASE_TAG" --generate-notes

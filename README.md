@@ -1,12 +1,14 @@
-# SPOKEAgent
+# SPOKE Knowledge Graph
 
-Current version: **0.5.1**. Small queries stay on MCP; long queries and full
+A Biorouter extension for the SPOKE knowledge graph.
+
+Current version: **0.5.2**. Small queries stay on MCP; long queries and full
 exports run as monitored local jobs without tying up an MCP request.
 
 ## Install in BioRouter
 
-1. Download **[spokeagent.brxt](https://github.com/BaranziniLab/SPOKEAgent/releases/latest/download/spokeagent.brxt)**
-   from [Releases](https://github.com/BaranziniLab/SPOKEAgent/releases/latest).
+1. Download **[spokeagent.brxt](https://github.com/BaranziniLab/biorouter-spoke/releases/latest/download/spokeagent.brxt)**
+   from [Releases](https://github.com/BaranziniLab/biorouter-spoke/releases/latest).
    The same current bundle is committed under [extensions/](extensions/).
 2. In BioRouter, open **Extensions → Add extension**, select the BRXT and install.
    BioRouter creates the Python environment; `uv` and Python 3.11+ are required.
@@ -59,7 +61,7 @@ A **structure-aware** MCP (Model Context Protocol) server for querying the SPOKE
 biomedical knowledge graph for rapid biomedical knowledge inference. Points to the
 official release of SPOKE.
 
-SPOKEAgent doesn't just expose raw Cypher — it understands SPOKE's structure. It
+The SPOKE Knowledge Graph extension doesn't just expose raw Cypher; it understands SPOKE's structure. It
 introspects the live schema (so it tolerates schema changes), resolves entity names /
 synonyms / identifiers to canonical nodes via the graph's indexes, profiles a node's
 real relationships, finds shortest paths between entities, and guards every query
@@ -83,7 +85,7 @@ over 100 natural-language questions through BioRouter.
 
 ## Alternative install (custom extension via `uvx`)
 
-If you prefer not to use the `.brxt` bundle, you can register SPOKEAgent as a custom extension command:
+If you prefer not to use the `.brxt` bundle, you can register SPOKE Knowledge Graph as a custom extension command:
 
 1. In BioRouter, go to **Add custom extension**
 
@@ -92,7 +94,7 @@ If you prefer not to use the `.brxt` bundle, you can register SPOKEAgent as a cu
 3. For the command, use the following:
 
 ```bash
-uvx --from git+https://github.com/BaranziniLab/SPOKEAgent spokeagent
+uvx --from git+https://github.com/BaranziniLab/biorouter-spoke spokeagent
 ```
 
 4. Add an environment variable:

@@ -2,9 +2,9 @@
   "name": "spokeagent",
   "display_name": "SPOKEAgent",
   "description": "Structure-aware access to the SPOKE biomedical knowledge graph (Neo4j). Compact live schema, entity/identifier resolution, node profiling, shortest-path finding, and guarded read-only Cypher over diseases, genes, proteins, compounds, pathways and more. Access requires a passcode from UCSF.",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "entry_point": "spokeagent",
-  "repository": "https://github.com/BaranziniLab/SPOKEAgent",
+  "repository": "https://github.com/BaranziniLab/biorouter-spoke",
   "tools_count": 8,
   "env_vars": [
     {
